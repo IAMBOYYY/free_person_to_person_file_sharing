@@ -171,7 +171,17 @@ typeLiveBtn.addEventListener("click", async () => {
   await initGgwave(); // live audio needs this ready before first keystroke
 });
 messageText.addEventListener("input", () => {
-  charCount.textContent = `${messageText.value.length} characters`;
+  const bytes = new TextEncoder().encode(messageText.value).length;
+  if (transport === "audio") {
+    const overhead = mode === "private" ? 45 : 1; // flags byte, or flags+salt+iv+auth-tag for private
+    const budget = GGWAVE_MAX_BYTES - overhead;
+    const over = bytes > budget;
+    charCount.textContent = `${bytes}/${budget} bytes for audio${over ? " — too long!" : ""}`;
+    charCount.style.color = over ? "var(--danger)" : "var(--muted)";
+  } else {
+    charCount.textContent = `${messageText.value.length} characters`;
+    charCount.style.color = "var(--muted)";
+  }
 });
 
 // Mode (public/private)
@@ -246,6 +256,13 @@ async function startTransfer() {
       alert("Please type a message.");
       return;
     }
+    if (transport === "audio") {
+      // Audio has a hard ~140-byte ceiling per message (ggwave's own limit) —
+      // send the raw text directly, skipping the JSON metadata envelope
+      // entirely, since that overhead alone can exceed the whole budget.
+      await startAudioSend(text);
+      return;
+    }
     const enc = new TextEncoder();
     const blob = new Blob([enc.encode(text)], { type: "text/plain" });
     files = [new File([blob], "message.txt", { type: "text/plain" })];
@@ -254,14 +271,18 @@ async function startTransfer() {
       alert("Please select at least one file.");
       return;
     }
+    if (transport === "audio") {
+      alert(
+        "Audio mode can't carry files — it has a hard ~140-byte limit per message, " +
+        "which isn't enough room even for a file's name and size. Please use QR for files, " +
+        "or switch to Message mode for audio."
+      );
+      return;
+    }
     files = selectedFiles;
   }
 
-  if (transport === "audio") {
-    await startAudioSend(files);
-  } else {
-    await startQRSend(files);
-  }
+  await startQRSend(files);
 }
 
 // --- QR Send (supports grid) ---
@@ -450,21 +471,21 @@ function updateBytesPerFrameForGrid(grid: number) {
 }
 
 // --- Audio Send ---
+// Audio messages skip the JSON-metadata envelope entirely (unlike QR/file
+// transfers) — ggwave has a hard ~140-byte ceiling per message, and that
+// envelope's metadata alone (filename, mime, size, timestamp) already runs
+// ~100+ bytes, leaving no real room for actual content. Audio always sends
+// raw UTF-8 text.
+const GGWAVE_MAX_BYTES = 140;
 let audioContext: AudioContext | null = null;
-async function startAudioSend(files: File[]) {
+async function startAudioSend(text: string) {
   stepFiles.style.display = "none";
   stepMode.style.display = "none";
   stepAudioSend.style.display = "flex";
   modeBadgeAudio.textContent = mode === "private" ? "Private 🔒" : "Public 🌐";
   modeBadgeAudio.className = `badge ${mode}`;
 
-  let payload: Uint8Array;
-  try {
-    payload = await createEnvelope(files);
-  } catch (err) {
-    audioStatus.textContent = `✗ ${err}`;
-    return;
-  }
+  let payload: Uint8Array = new TextEncoder().encode(text);
 
   let flags = 0;
   if (mode === "private") {
@@ -481,6 +502,15 @@ async function startAudioSend(files: File[]) {
   const finalPayload = new Uint8Array(1 + payload.length);
   finalPayload[0] = flags;
   finalPayload.set(payload, 1);
+
+  if (finalPayload.length > GGWAVE_MAX_BYTES) {
+    const overhead = mode === "private" ? " (Private mode's encryption uses about 44 of those bytes for its own overhead — try Public mode or a shorter message.)" : "";
+    audioStatus.textContent =
+      `✗ That message is too long for audio (${finalPayload.length}/${GGWAVE_MAX_BYTES} bytes).${overhead}`;
+    downloadAudioBtn.style.display = "none";
+    return;
+  }
+  downloadAudioBtn.style.display = "";
 
   try {
     // Create the context FIRST and read its REAL sample rate — browsers
