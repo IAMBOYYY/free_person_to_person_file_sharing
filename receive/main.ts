@@ -276,12 +276,12 @@ async function onAudioDecoded(payloadWithFlag: Uint8Array) {
 function finishAudio(plainPayload: Uint8Array) {
   audioStatus.textContent = "Audio received ✓";
   try {
-    const { metadata, payload } = unpackEnvelope(plainPayload);
-    const files = extractFiles(metadata, payload);
+    const text = new TextDecoder().decode(plainPayload);
     audioResultDiv.innerHTML = "";
-    files.forEach(f => renderFileResult(f, audioResultDiv));
+    const blob = new Blob([text], { type: "text/plain" });
+    renderFileResult({ name: "message.txt", blob }, audioResultDiv);
   } catch (err) {
-    audioResultDiv.textContent = `✗ Failed to unpack: ${err}`;
+    audioResultDiv.textContent = `✗ Couldn't read that message: ${err}`;
   }
 }
 
