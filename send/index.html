@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Optical Transfer — Send</title>
+  <title>DIDDY TRANSFER — Send</title>
   <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="stylesheet" href="../assets/pixel-theme.css" />
+  <link rel="icon" href="../icon-192.png" />
 </head>
 <body>
-  <h1>OPTICAL TRANSFER</h1>
+  <a href="../" class="path-back" aria-label="Back to the path">‹ back to the path</a>
+  <h1>DIDDY TRANSFER <small>／ send</small></h1>
 
   <!-- Step 1: Content selection (file or message) -->
   <div id="step-files" class="card" style="width: min(92vw, 560px)">
+    <div class="companion" aria-hidden="true"></div>
     <div style="display:flex; gap:8px; margin-bottom:12px; justify-content:center">
       <button id="type-file" class="selected" style="flex:1">File</button>
       <button id="type-message" style="flex:1">Message</button>
@@ -80,7 +84,10 @@
   <!-- Step 3: Transmitting (QR) -->
   <div id="step-transmit" style="display:none; width:100%; align-items:center; flex-direction:column; gap:16px">
     <div class="badge" id="mode-badge">Public</div>
-    <div id="qr-container" class="qr-stage"><canvas id="qr" width="16" height="16"></canvas></div>
+    <div style="position:relative">
+      <div id="qr-container" class="qr-stage"><canvas id="qr" width="16" height="16"></canvas></div>
+      <div class="companion" aria-hidden="true"></div>
+    </div>
     <div class="metrics" id="metrics">
       <div class="metric"><div class="k">TX fps</div><div class="v accent" id="m-fps">—</div></div>
       <div class="metric"><div class="k">payload</div><div class="v" id="m-payload">—</div></div>

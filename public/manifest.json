@@ -1,10 +1,10 @@
 {
-  "name": "Optical Transfer",
-  "short_name": "OpticTrans",
+  "name": "Diddy Transfer",
+  "short_name": "DiddyXfer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B0E13",
-  "theme_color": "#7FE7E0",
+  "background_color": "#FBF3DE",
+  "theme_color": "#F3966B",
   "icons": [
     {
       "src": "icon-192.png",

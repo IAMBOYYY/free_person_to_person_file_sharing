@@ -2,23 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Optical Transfer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DIDDY TRANSFER</title>
   <link rel="stylesheet" href="shared/style.css" />
+  <link rel="stylesheet" href="assets/pixel-theme.css" />
+  <link rel="stylesheet" href="assets/scene.css" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <meta name="theme-color" content="#0B0E13" />
+  <meta name="theme-color" content="#F3966B" />
+  <meta name="description" content="Send files between two devices using only a screen and a camera — no Wi-Fi, no Bluetooth, no server." />
 </head>
-<body style="justify-content:center; gap:32px">
-  <h1>OPTICAL TRANSFER</h1>
-  <p style="color:var(--muted); max-width:480px; text-align:center">
-    Transfer files between two devices using only a screen and a camera — no Wi‑Fi, no Bluetooth.
-  </p>
-  <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center">
-    <a href="send/" class="btn" style="font-size:1.1rem; padding: 16px 40px;">📤 Send</a>
-    <a href="receive/" class="btn" style="font-size:1.1rem; padding: 16px 40px;">📥 Receive</a>
+<body class="scene-body">
+
+  <!-- Background music. Drop your file at public/music.mp3 in the repo
+       (see README) and it just works — no code changes needed. If the
+       file is missing this element simply fails to load silently and
+       the rest of the page is unaffected. -->
+  <audio id="bgm" src="music.mp3" loop preload="none"></audio>
+  <button id="music-toggle" class="music-toggle" aria-label="Play music" aria-pressed="false">
+    <span class="speaker-icon" aria-hidden="true"></span>
+  </button>
+
+  <!-- ============================================================
+       Structure, top to bottom, in NORMAL DOCUMENT FLOW:
+         1. .scene-intro   — title card (100vh)
+         2. #world         — tall sticky-pinned walk animation (decorative)
+         3. .scene-fork    — the actual Send/Receive choice
+
+       Critically: .scene-fork is REAL content in normal flow, not an
+       absolutely-positioned overlay gated behind JS-driven opacity.
+       Scrolling to the bottom of the page ALWAYS reaches it, with
+       zero dependency on JS having run successfully. JS only adds
+       the walking-character flourish inside #world and a bit of
+       reveal polish on .scene-fork via a body.js-ready class — if
+       the script never runs (blocked, errors, old browser), the
+       page is still a normal, fully scrollable, fully usable page.
+     ============================================================ -->
+
+  <section class="scene-intro">
+    <h1 class="game-title">DIDDY&nbsp;TRANSFER</h1>
+    <p class="game-subtitle">a screen, a camera, and nothing else</p>
+    <div class="scroll-hint" id="scroll-hint">
+      <span>scroll to walk</span>
+      <div class="scroll-arrow">▼</div>
+    </div>
+  </section>
+
+  <div id="world">
+    <div id="stage" class="stage">
+      <div class="sky"></div>
+      <div class="hills"></div>
+
+      <div class="clouds" aria-hidden="true">
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="cloud cloud-c"></div>
+      </div>
+
+      <div class="sparks" aria-hidden="true"></div>
+
+      <div class="path-wrap" aria-hidden="true">
+        <div class="path-trapezoid" id="path-trapezoid"></div>
+      </div>
+
+      <div class="decor decor-left" aria-hidden="true">
+        <div class="prop prop-tree" style="--d:0.15"></div>
+        <div class="prop prop-bush" style="--d:0.45"></div>
+        <div class="prop prop-tree" style="--d:0.75"></div>
+      </div>
+      <div class="decor decor-right" aria-hidden="true">
+        <div class="prop prop-bush" style="--d:0.25"></div>
+        <div class="prop prop-tree" style="--d:0.55"></div>
+        <div class="prop prop-bush" style="--d:0.85"></div>
+      </div>
+
+      <!-- the character, pinned to the path, walks in place as you scroll -->
+      <div class="character" id="character"></div>
+    </div>
   </div>
+
+  <!-- the fork: always real, always visible, always in normal flow.
+       Tap either sign, or drag/swipe the whole row left or right. -->
+  <section class="scene-fork" id="fork">
+    <a href="send/" class="signpost signpost-left" id="sign-send" data-choice="send">
+      <div class="signpost-icon icon-send" aria-hidden="true"></div>
+      <span class="signpost-label">SEND</span>
+    </a>
+    <a href="receive/" class="signpost signpost-right" id="sign-receive" data-choice="receive">
+      <div class="signpost-icon icon-receive" aria-hidden="true"></div>
+      <span class="signpost-label">RECEIVE</span>
+    </a>
+    <p class="swipe-hint">tap a sign, or swipe left / right</p>
+  </section>
+
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -26,5 +103,6 @@
       });
     }
   </script>
+  <script type="module" src="./assets/scene.ts"></script>
 </body>
 </html>

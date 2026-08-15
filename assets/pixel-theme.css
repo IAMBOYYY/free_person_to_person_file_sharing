@@ -1,0 +1,295 @@
+/* =====================================================================
+   DIDDY TRANSFER — pixel theme
+   Loaded AFTER shared/style.css. Overrides visuals only, through the
+   exact same selectors main.ts already reads/writes (#ids, .selected,
+   .card, .btn, etc). No element ID used by the TypeScript logic is
+   renamed anywhere in this file or in the HTML it targets.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap');
+
+:root {
+  /* warm daytime nature palette, replaces the old dark techy one */
+  --bg: #FBF3DE;
+  --surface: #F3E7C9;
+  --border: #C9A86B;
+  --border-dark: #8B6F47;
+  --text: #4A3F2E;
+  --muted: #8A7A5C;
+  --accent: #F3966B;
+  --accent-dim: #D97250;
+  --danger: #C15B44;
+  --success: #6FA855;
+  --sky: #8FD3E8;
+  --font-ui: "Pixelify Sans", "Segoe UI", sans-serif;
+  --font-mono: "Pixelify Sans", ui-monospace, monospace;
+  --font-pixel: "Press Start 2P", "Pixelify Sans", monospace;
+  --radius: 0px;
+  --shadow: 6px 6px 0 rgba(74, 63, 46, 0.18);
+  --px: 4px; /* base pixel-border thickness */
+}
+
+* { image-rendering: pixelated; }
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(143, 211, 232, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(246, 214, 93, 0.25), transparent 40%);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  -webkit-font-smoothing: auto;
+}
+
+h1 {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--accent-dim);
+  text-shadow: 2px 2px 0 var(--surface);
+  letter-spacing: 0;
+}
+
+h1 small { color: var(--muted); }
+
+.hint { font-family: var(--font-ui); color: var(--muted); }
+
+a { color: var(--accent-dim); }
+
+/* ---------------------------------------------------------- buttons -- */
+button, .btn {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  border-radius: 0;
+  border: var(--px) solid var(--border-dark);
+  background: var(--accent);
+  color: #3A2418;
+  box-shadow: 4px 4px 0 rgba(74, 63, 46, 0.35);
+  padding: 12px 20px;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s;
+  text-transform: uppercase;
+}
+button:hover, .btn:hover {
+  background: var(--accent-dim);
+  box-shadow: 4px 4px 0 rgba(74, 63, 46, 0.35);
+  transform: none;
+}
+button:active, .btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 rgba(74, 63, 46, 0.35);
+}
+
+button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+button.secondary:hover { background: #E9DAB2; }
+
+button.danger { background: var(--danger); color: #FFF7EC; }
+button.danger:hover { background: #A64831; }
+
+/* -------------------------------------------------------------- inputs */
+input[type="text"], input[type="password"], textarea, select {
+  font-family: var(--font-mono);
+  border-radius: 0;
+  border: var(--px) solid var(--border-dark);
+  background: #FFFDF6;
+  color: var(--text);
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent-dim); }
+
+/* --------------------------------------------------------- cards/panels */
+.card, details.advanced, .overlay .panel {
+  background: var(--surface);
+  border-radius: 0;
+  border: var(--px) solid var(--border-dark);
+  box-shadow: 0 0 0 2px var(--border) inset, 8px 8px 0 rgba(74, 63, 46, 0.20);
+  position: relative;
+}
+
+/* little pixel corner nubs for that dialog-box feel */
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--border-dark);
+}
+.card::before { top: -4px; left: -4px; }
+.card::after { bottom: -4px; right: -4px; }
+
+.file-list li {
+  background: #FFFDF6;
+  border-radius: 0;
+  border: 2px solid var(--border);
+}
+
+/* ------------------------------------------------------------ progress */
+.progress-track {
+  border-radius: 0;
+  border: 2px solid var(--border-dark);
+  background: var(--surface);
+}
+.progress-track > * { background: var(--accent) !important; }
+
+.audio-progress { border-radius: 0; border: 2px solid var(--border-dark); background: var(--surface); }
+.audio-progress-bar { background: var(--accent); }
+
+/* ------------------------------------------------------------- qr stage */
+.qr-stage {
+  background: #FFFFFF;
+  border-radius: 0;
+  border: var(--px) solid var(--border-dark);
+  box-shadow: 0 0 0 2px var(--border) inset, 8px 8px 0 rgba(74, 63, 46, 0.20);
+  position: relative;
+}
+.qr-stage canvas { image-rendering: pixelated; }
+
+/* -------------------------------------------------------------- preview */
+.preview {
+  border-radius: 0;
+  border: var(--px) solid var(--border-dark);
+  box-shadow: 8px 8px 0 rgba(74, 63, 46, 0.20);
+  background: #1a1a1a;
+}
+
+/* -------------------------------------------------------------- metrics */
+.metric {
+  background: var(--surface);
+  border-radius: 0;
+  border: 2px solid var(--border);
+}
+.metric .v { font-family: var(--font-mono); }
+.metric .v.accent { color: var(--accent-dim); }
+
+/* --------------------------------------------------------------- badge */
+.badge {
+  border-radius: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  background: var(--surface);
+  border: 2px solid var(--border-dark);
+}
+.badge.private { border-color: var(--accent-dim); color: var(--accent-dim); }
+.badge.public { border-color: var(--muted); color: var(--muted); }
+
+/* -------------------------------------------------------------- overlay */
+.overlay { background: rgba(58, 36, 24, 0.55); }
+
+/* --------------------------------------------------------- quick filters */
+.quick-filters button {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: none;
+  padding: 6px 14px;
+  box-shadow: 3px 3px 0 rgba(74, 63, 46, 0.25);
+}
+.quick-filters button.selected { background: var(--accent); color: #3A2418; }
+
+/* mode buttons */
+#mode-public, #mode-private { background: var(--surface); color: var(--text); }
+#mode-public.selected, #mode-private.selected { background: var(--accent); color: #3A2418; border-color: var(--border-dark); }
+
+/* chat bubble */
+.chat-bubble { border-radius: 0; border: var(--px) solid var(--border-dark); background: var(--surface); }
+
+/* result items */
+.result-item { border-radius: 0; border: 2px solid var(--border-dark); background: var(--surface); }
+.result-item img, .result-item video { border-radius: 0; image-rendering: auto; }
+
+/* dropzone */
+#dropzone { border-color: var(--border-dark) !important; background: var(--surface); }
+
+/* music toggle — small fixed pixel button, top-right, on the landing scene */
+.music-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 3px solid var(--border-dark);
+  box-shadow: 3px 3px 0 rgba(74, 63, 46, 0.25);
+}
+.music-toggle:hover { background: var(--accent); }
+.music-toggle:active { transform: translate(3px, 3px); box-shadow: none; }
+.music-toggle .speaker-icon {
+  width: 20px;
+  height: 20px;
+  background-image: url('./sprites/icon_speaker_on.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.music-toggle.is-muted .speaker-icon {
+  background-image: url('./sprites/icon_speaker_off.png');
+}
+
+/* small breadcrumb link back to the landing scene, shown on send/receive */
+.path-back {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  background: var(--surface);
+  border: 3px solid var(--border-dark);
+  padding: 6px 10px;
+  color: var(--text);
+  text-decoration: none;
+  z-index: 50;
+  box-shadow: 3px 3px 0 rgba(74, 63, 46, 0.25);
+}
+.path-back:hover { background: var(--accent); color: #3A2418; }
+
+/* =====================================================================
+   Companion character cameo — a small idle sprite that peeks into the
+   send/receive dialog cards so the girl from the landing scene stays
+   "with you" through the whole flow. Purely decorative, zero effect
+   on layout/IDs main.ts touches.
+   ===================================================================== */
+.companion {
+  position: absolute;
+  bottom: -6px;
+  right: -22px;
+  width: 48px;
+  height: 64px;
+  background-image: url('./sprites/girl_idle.png');
+  background-repeat: no-repeat;
+  background-size: 96px 64px; /* 2 frames */
+  animation: companion-idle 1.2s steps(2) infinite;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 rgba(74,63,46,0.25));
+}
+@keyframes companion-idle {
+  from { background-position-x: 0; }
+  to { background-position-x: -96px; }
+}
+
+/* floating sparkle ambience inside panels */
+.sparkle {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: #F6D65D;
+  pointer-events: none;
+  opacity: 0;
+  animation: sparkle-float 3.2s ease-in-out infinite;
+}
+@keyframes sparkle-float {
+  0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion, .sparkle { animation: none !important; display: none; }
+}

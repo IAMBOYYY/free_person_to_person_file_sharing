@@ -1,9 +1,9 @@
 {
-  "name": "optical-transfer",
+  "name": "diddy-transfer",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "license": "MIT",
-  "description": "Send files between two devices using only a screen and a camera — fountain-coded QR streaming, plus text messages and audio.",
+  "description": "DIDDY TRANSFER — send files between two devices using only a screen and a camera. Fountain-coded QR streaming, audio, and a pixel-art scroll-driven UI. No Wi-Fi, no Bluetooth, no server.",
   "author": "IAMBOYYY",
   "repository": {
     "type": "git",

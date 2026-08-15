@@ -1,4 +1,4 @@
-const CACHE = 'optical-transfer-v2';
+const CACHE = 'diddy-transfer-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
