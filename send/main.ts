@@ -571,6 +571,22 @@ downloadQrBtn.addEventListener("click", async () => {
   const k = lastHeader.k;
   const frameCount = Math.max(k + 3, Math.ceil(k * 1.4));
 
+  // Downloading-as-images only ever makes sense for something small enough
+  // to realistically re-upload by hand later. Past a few hundred frames
+  // that stops being true no matter what — it was possible to end up with
+  // literally thousands of PNGs zipped together, which isn't a usable
+  // download for anyone. Hard stop instead of a confirm() that's easy to
+  // click through without registering what it says.
+  const HARD_CAP = 300;
+  if (frameCount > HARD_CAP) {
+    alert(
+      `This file would need about ${frameCount.toLocaleString()} separate QR images — ` +
+      `not practical as a download no matter what. Two better options:\n\n` +
+      `• Use the live QR/camera transfer instead (no download needed, just point the other device's camera at the screen)\n` +
+      `• Or open "Advanced" and raise "bytes / frame" — fewer, denser codes means far fewer images, at the cost of needing a steadier scan`
+    );
+    return;
+  }
   if (frameCount > 40) {
     const proceed = confirm(
       `This needs about ${frameCount} QR codes to download reliably. ` +

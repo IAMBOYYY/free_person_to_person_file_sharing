@@ -97,16 +97,16 @@ body.scene-body {
 .clouds { position: absolute; inset: 0; pointer-events: none; }
 .cloud {
   position: absolute;
-  width: 96px; height: 20px;
+  width: 90px; height: 70px;
   background-image: url('./sprites/prop_cloud2.png');
   background-size: contain;
   background-repeat: no-repeat;
-  image-rendering: pixelated;
+  image-rendering: auto;
   opacity: 0.9;
 }
 .cloud-a { top: 12%; left: -20%; animation: drift 34s linear infinite; }
-.cloud-b { top: 22%; left: -40%; width: 72px; height: 15px; background-image: url('./sprites/prop_cloud1.png'); animation: drift 26s linear infinite; animation-delay: -8s; }
-.cloud-c { top: 8%; left: -60%; width: 120px; height: 24px; animation: drift 44s linear infinite; animation-delay: -20s; }
+.cloud-b { top: 22%; left: -40%; width: 66px; height: 52px; animation: drift 26s linear infinite; animation-delay: -8s; }
+.cloud-c { top: 8%; left: -60%; width: 112px; height: 88px; animation: drift 44s linear infinite; animation-delay: -20s; }
 @keyframes drift {
   from { transform: translateX(0); }
   to   { transform: translateX(140vw); }
@@ -145,28 +145,29 @@ body.scene-body {
   position: absolute;
   background-repeat: no-repeat;
   background-size: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   top: calc(var(--d, 0.3) * 100%);
   filter: drop-shadow(3px 4px 0 rgba(74,63,46,0.15));
 }
 .decor-left .prop { left: calc(var(--d, 0.3) * 30%); }
 .decor-right .prop { right: calc(var(--d, 0.3) * 30%); }
-.prop-tree { width: clamp(50px, 9vw, 90px); height: clamp(60px, 11vw, 108px); background-image: url('./sprites/prop_tree.png'); }
-.prop-bush { width: clamp(40px, 7vw, 70px); height: clamp(25px, 4.4vw, 44px); background-image: url('./sprites/prop_bush.png'); }
+.prop-tree { width: clamp(50px, 9vw, 90px); height: clamp(63px, 11.4vw, 114px); background-image: url('./sprites/prop_tree.png'); }
+.prop-bush { width: clamp(40px, 7vw, 70px); height: clamp(43px, 7.5vw, 75px); background-image: url('./sprites/prop_bush.png'); }
 
 .character {
   position: absolute;
   left: 50%;
   bottom: 16%;
   width: clamp(64px, 11vw, 110px);
-  height: clamp(85px, 14.7vw, 147px);
-  transform: translateX(-50%);
+  height: clamp(118px, 20.2vw, 202px);
+  transform: translateX(-50%) translateZ(0);
   background-image: url('./sprites/girl_idle.png');
   background-repeat: no-repeat;
   background-size: 200% 100%;
-  image-rendering: pixelated;
+  image-rendering: auto; /* this sprite is soft AI-generated art, not a hard pixel grid — forcing nearest-neighbor scaling on it looks worse AND was a likely contributor to the scroll ghosting glitch */
+  will-change: background-position;
   z-index: 4;
-  filter: drop-shadow(3px 5px 0 rgba(74,63,46,0.25));
+  filter: drop-shadow(3px 5px 0 rgba(74,63,46,0.18));
 }
 .character.is-idle { animation: idle-step 1.1s steps(2) infinite alternate; }
 @keyframes idle-step {
@@ -221,7 +222,7 @@ body.scene-body {
   height: clamp(56px, 10vw, 80px);
   background-repeat: no-repeat;
   background-size: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   filter: drop-shadow(3px 4px 0 rgba(74,63,46,0.3));
 }
 .icon-send { background-image: url('./sprites/icon_send.png'); }

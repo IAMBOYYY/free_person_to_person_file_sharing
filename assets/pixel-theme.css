@@ -261,13 +261,14 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-dim); }
   bottom: -6px;
   right: -22px;
   width: 48px;
-  height: 64px;
+  height: 90px;
   background-image: url('./sprites/girl_idle.png');
   background-repeat: no-repeat;
-  background-size: 96px 64px; /* 2 frames */
+  background-size: 96px 90px; /* 2 frames */
+  image-rendering: auto;
   animation: companion-idle 1.2s steps(2) infinite;
   pointer-events: none;
-  filter: drop-shadow(2px 2px 0 rgba(74,63,46,0.25));
+  filter: drop-shadow(2px 2px 0 rgba(74,63,46,0.2));
 }
 @keyframes companion-idle {
   from { background-position-x: 0; }

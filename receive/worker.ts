@@ -13,9 +13,11 @@ ctx.onmessage = async (e: MessageEvent) => {
   const { id, buf, w, h } = e.data;
   try {
     const img = new ImageData(new Uint8ClampedArray(buf), w, h);
-    // formats + tryHarder is enough; maxNumberOfSymbols already defaults to 255,
-    // comfortably covering any grid size we'd realistically show on screen
-    const results = await readBarcodes(img, { formats: ["QRCode"] });
+    // tryHarder matters a lot here: this frame may contain several QR
+    // codes at once (grid mode), each smaller on-screen than a single
+    // code would be, and tryHarder is what makes ZXing persist through
+    // that instead of giving up after the easy/obvious one.
+    const results = await readBarcodes(img, { formats: ["QRCode"], tryHarder: true, maxNumberOfSymbols: 16 });
     const bytesList = results
       .filter(r => r.isValid && r.bytes.length > 0)
       .map(r => r.bytes);

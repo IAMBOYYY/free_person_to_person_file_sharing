@@ -66,7 +66,7 @@ export async function decodeImageFile(file: File): Promise<Uint8Array | null> {
 
 /** Decode directly from already-captured ImageData (e.g. a video frame grab). */
 export async function decodeImageData(imgData: ImageData): Promise<Uint8Array | null> {
-  const results = await readBarcodes(imgData, { formats: ["QRCode"] });
+  const results = await readBarcodes(imgData, { formats: ["QRCode"], tryHarder: true });
   const hit = results.find((r) => r.isValid && r.bytes && r.bytes.length > 0);
   return hit ? hit.bytes : null;
 }
