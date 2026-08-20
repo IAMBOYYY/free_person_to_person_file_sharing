@@ -35,14 +35,6 @@ body.scene-body {
   -webkit-text-stroke: 2px var(--border-dark, #8B6F47);
   paint-order: stroke fill;
   text-shadow: 4px 4px 0 rgba(74,63,46,0.25);
-  margin-bottom: 10px;
-}
-.game-subtitle {
-  font-family: var(--font-mono, monospace);
-  color: #3A5A46;
-  background: rgba(255, 253, 246, 0.7);
-  display: inline-block;
-  padding: 4px 12px;
   margin-bottom: 30px;
 }
 .scroll-hint {
@@ -168,11 +160,6 @@ body.scene-body {
   will-change: background-position;
   z-index: 4;
   filter: drop-shadow(3px 5px 0 rgba(74,63,46,0.18));
-}
-.character.is-idle { animation: idle-step 1.1s steps(2) infinite alternate; }
-@keyframes idle-step {
-  from { background-position-x: 0%; }
-  to   { background-position-x: 100%; }
 }
 
 /* ------------------------------------------------------------- fork -- */

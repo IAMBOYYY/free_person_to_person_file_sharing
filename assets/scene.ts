@@ -48,7 +48,6 @@ function initWalkScene() {
   }
 
   const WALK_FRAME_COUNT = 4;
-  const IDLE_FRAME_COUNT = 2;
   const PX_PER_FRAME = 26;
 
   let lastScrollY = window.scrollY;
@@ -58,11 +57,23 @@ function initWalkScene() {
   let ticking = false;
   let hintHidden = false;
 
-  character.classList.add("is-idle");
-
-  function setWalking(walking: boolean) {
-    character!.classList.toggle("is-idle", !walking);
+  // Single source of truth for the sprite frame, always — no CSS
+  // @keyframes competing with this for the same property. Two systems
+  // fighting over background-position during the idle<->walk handoff is
+  // what caused the doubled/torn character frame.
+  function showIdleFrame() {
+    const el = character as HTMLElement;
+    el.style.backgroundImage = `url(${idleSpriteUrl})`;
+    el.style.backgroundSize = "200% 100%";
+    el.style.backgroundPositionX = "0%";
   }
+  function showWalkFrame(i: number) {
+    const el = character as HTMLElement;
+    el.style.backgroundImage = `url(${walkSpriteUrl})`;
+    el.style.backgroundSize = `${WALK_FRAME_COUNT * 100}% 100%`;
+    el.style.backgroundPositionX = `${(i * 100) / (WALK_FRAME_COUNT - 1)}%`;
+  }
+  showIdleFrame();
 
   function worldProgress(): number {
     const rect = (world as HTMLElement).getBoundingClientRect();
@@ -90,23 +101,15 @@ function initWalkScene() {
         hintHidden = true;
         scrollHint.style.opacity = "0";
       }
-      setWalking(true);
       accumPx += Math.abs(dy);
       while (accumPx >= PX_PER_FRAME) {
         accumPx -= PX_PER_FRAME;
         walkFrame = (walkFrame + 1) % WALK_FRAME_COUNT;
-        const el = character as HTMLElement;
-        el.style.backgroundImage = `url(${walkSpriteUrl})`;
-        el.style.backgroundSize = `${WALK_FRAME_COUNT * 100}% 100%`;
-        el.style.backgroundPositionX = `${(walkFrame * 100) / (WALK_FRAME_COUNT - 1)}%`;
+        showWalkFrame(walkFrame);
       }
       window.clearTimeout(idleTimer);
       idleTimer = window.setTimeout(() => {
-        setWalking(false);
-        const el = character as HTMLElement;
-        el.style.backgroundImage = `url(${idleSpriteUrl})`;
-        el.style.backgroundSize = `${IDLE_FRAME_COUNT * 100}% 100%`;
-        el.style.backgroundPositionX = "";
+        showIdleFrame();
       }, 220);
     }
   }

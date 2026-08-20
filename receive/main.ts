@@ -189,7 +189,17 @@ async function startAudio() {
   audioStatus.textContent = "Listening… No signal yet.";
 
   try {
-    audioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    // Explicitly disabled: getUserMedia defaults these to ON, and they're
+    // built for human voice calls — echo cancellation and noise suppression
+    // are specifically designed to detect and remove repetitive non-voice
+    // tones, which is exactly what a ggwave chirp looks like to them. With
+    // them on, a human ear hears the chirp fine but the decoder often
+    // never sees a clean enough signal. autoGainControl is also disabled
+    // since ggwave's FSK decoding is sensitive to amplitude changes.
+    audioStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      video: false,
+    });
   } catch (err) {
     audioStatus.textContent = "✗ Microphone permission denied.";
     return;
@@ -533,7 +543,11 @@ function stopLiveCamera() {
 
 async function startLiveMic() {
   try {
-    liveRecvAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    // Same fix as the main audio-receive path — see comment there.
+    liveRecvAudioStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      video: false,
+    });
   } catch {
     liveRecvBubbleContent.textContent = "✗ Microphone permission denied.";
     return;

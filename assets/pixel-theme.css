@@ -40,6 +40,7 @@ body {
   font-family: var(--font-ui);
   font-size: 16px;
   -webkit-font-smoothing: auto;
+  overflow-x: hidden; /* a long filename or similar shouldn't be able to widen the whole page */
 }
 
 h1 {
@@ -124,6 +125,21 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-dim); }
   background: #FFFDF6;
   border-radius: 0;
   border: 2px solid var(--border);
+  max-width: 100%;
+  overflow: hidden;
+}
+/* the filename span was overflowing the card on long filenames (flex
+   children don't shrink/truncate by default — they need min-width:0
+   explicitly, or they just push the container wider than its box) */
+.file-list li span {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-list li button {
+  flex: 0 0 auto;
 }
 
 /* ------------------------------------------------------------ progress */
